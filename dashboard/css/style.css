@@ -1,0 +1,17 @@
+body{background:#F4F6F6;color:#1A1A1A;font-family:Arial,Helvetica,sans-serif;font-size:1.05rem}
+.cf-header{background:#004D40;color:#fff;padding:14px 0}
+.badge-sim{background:#FFF8E1;color:#1A1A1A;border:2px solid #F9A825;border-radius:6px;padding:6px 10px;font-weight:bold;font-size:.9rem}
+.kpi{border-left:6px solid #00695C}
+.kpi-t{font-size:1rem;font-weight:bold;margin:0 0 4px;color:#004D40}
+.kpi-v{font-size:2.2rem;font-weight:bold;margin:0;line-height:1.1}
+.kpi-d{font-size:.85rem;color:#4A4A4A;margin:6px 0 4px}
+.kpi-e{font-weight:bold;margin:0;font-size:.95rem}
+.kpi-e.ok{color:#1B5E20}
+.kpi-e.alerta{color:#B00020}
+.graf{position:relative;height:320px}
+.form-select:focus,summary:focus-visible{outline:4px solid #FFB300;outline-offset:2px;box-shadow:none}
+@media (max-width:575.98px){
+  .kpi-v{font-size:1.9rem}
+  .graf{height:280px}
+  .cf-header h1{font-size:1.15rem}
+}

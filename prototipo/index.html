@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CitaFácil – Prototipo navegable</title>
+<style>
+  :root{--pri:#00695C;--pri-osc:#004D40;--fondo:#F7F9F9;--sup:#FFFFFF;--txt:#1A1A1A;--sec:#4A4A4A;--borde:#9E9E9E;--err:#B00020;--ok:#1B5E20;--foco:#FFB300;--fs:1.125rem}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Arial,Helvetica,sans-serif;font-size:var(--fs);line-height:1.5;background:var(--fondo);color:var(--txt)}
+  body.grande{--fs:1.4rem}
+  body.contraste{--pri:#FFE600;--pri-osc:#FFE600;--fondo:#000;--sup:#000;--txt:#FFF;--sec:#FFF;--borde:#FFF;--err:#FF8A80;--ok:#B9F6CA}
+  body.contraste .btn-pri{color:#000}
+  .app{max-width:480px;margin:0 auto;min-height:100vh;background:var(--sup);display:flex;flex-direction:column}
+  header{background:var(--pri-osc);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:10px}
+  body.contraste header{background:#000;border-bottom:2px solid #FFF}
+  header h1{font-size:1.3em;margin:0}
+  .atras{background:none;border:2px solid #fff;color:#fff;border-radius:8px;min-width:48px;min-height:48px;font-size:1em;cursor:pointer}
+  main{padding:18px;flex:1}
+  h2{font-size:1.25em;margin:4px 0 6px}
+  p.ayuda{color:var(--sec);margin:0 0 14px}
+  .paso{font-weight:bold;color:var(--pri);margin-bottom:4px}
+  .barra{height:8px;background:#E0E0E0;border-radius:4px;margin-bottom:16px}
+  .barra span{display:block;height:100%;background:var(--pri);border-radius:4px}
+  button,.btn{font:inherit}
+  .btn-pri,.btn-sec,.opcion{display:block;width:100%;min-height:56px;margin:10px 0;border-radius:10px;padding:12px 16px;text-align:left;cursor:pointer}
+  .btn-pri{background:var(--pri);color:#fff;border:2px solid var(--pri);font-weight:bold;text-align:center}
+  .btn-sec{background:var(--sup);color:var(--pri);border:2px solid var(--pri);font-weight:bold;text-align:center}
+  .opcion{background:var(--sup);color:var(--txt);border:2px solid var(--borde)}
+  .opcion small{display:block;color:var(--sec)}
+  .opcion[aria-pressed=true]{border:3px solid var(--pri);background:#E0F2F1}
+  body.contraste .opcion[aria-pressed=true]{background:#333}
+  body.contraste .opcion:disabled{background:#000;color:#BDBDBD;border-color:#BDBDBD}
+  .opcion:disabled{color:#6B6B6B;background:#EEEEEE;border-style:dashed;cursor:not-allowed}
+  :focus-visible{outline:4px solid var(--foco);outline-offset:2px}
+  main:focus,main:focus-visible{outline:none}
+  .grande-btn{font-size:1.2em;min-height:72px}
+  .acc{border:2px solid var(--borde);border-radius:10px;padding:10px 14px;margin-top:18px}
+  .acc legend{font-weight:bold;padding:0 6px}
+  .sw{display:flex;align-items:center;justify-content:space-between;min-height:52px;gap:12px}
+  .sw input{width:28px;height:28px}
+  .dia{font-weight:bold;margin:16px 0 4px}
+  .resumen{border:2px solid var(--borde);border-radius:10px;padding:12px 16px;margin-bottom:12px}
+  .resumen dt{font-weight:bold;color:var(--sec);font-size:.9em}
+  .resumen dd{margin:0 0 8px}
+  label.campo{display:block;font-weight:bold;margin-top:10px}
+  input[type=tel]{width:100%;min-height:52px;font:inherit;border:2px solid var(--borde);border-radius:8px;padding:8px 12px;background:var(--sup);color:var(--txt)}
+  .error{color:var(--err);font-weight:bold;margin:6px 0 0}
+  input[aria-invalid=true]{border-color:var(--err)}
+  .exito{border:3px solid var(--ok);border-radius:12px;padding:16px;text-align:center}
+  .exito .ico{font-size:2.4em;color:var(--ok)}
+  .codigo{font-size:1.6em;font-weight:bold;letter-spacing:2px}
+  .chk{display:flex;gap:12px;align-items:flex-start;margin-top:12px}
+  .chk input{width:28px;height:28px;flex:none}
+  .voz{position:fixed;right:12px;bottom:12px;min-width:56px;min-height:56px;border-radius:50%;border:none;background:var(--pri);color:#fff;font-size:1.4em;cursor:pointer;display:none}
+  body.lectura .voz{display:block}
+  body.contraste .voz{color:#000}
+  .aviso{background:#FFF8E1;border-left:6px solid #F9A825;padding:8px 12px;margin:10px 0;color:#1A1A1A}
+  .cita{border:2px solid var(--borde);border-radius:10px;padding:12px 16px;margin:10px 0}
+  footer{font-size:.8em;color:var(--sec);text-align:center;padding:10px}
+  /* ---- modo wireframe (baja fidelidad) ---- */
+  body.wire{--pri:#555;--pri-osc:#777;--fondo:#fff;--sup:#fff;--txt:#333;--sec:#777;--borde:#999;--err:#333;--ok:#555;font-family:"Comic Sans MS","Segoe Print",cursive}
+  body.wire header{background:#ddd;color:#333}
+  body.wire .atras{border-color:#333;color:#333}
+  body.wire .btn-pri{background:#ccc;color:#222;border:2px dashed #555}
+  body.wire .btn-sec,.wire .opcion,.wire .resumen,.wire .acc,.wire .cita,.wire input[type=tel]{border-style:dashed}
+  body.wire .opcion[aria-pressed=true]{background:#eee}
+  body.wire .exito{border-style:dashed}
+  body.wire .aviso{background:#f2f2f2;border-left-color:#999}
+  body.wire .barra span{background:#999}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <button class="atras" id="atras" aria-label="Volver al paso anterior" hidden>←</button>
+    <h1 id="titulo">CitaFácil</h1>
+  </header>
+  <main id="vista" tabindex="-1" aria-live="polite"></main>
+  <footer>Prototipo académico – IHC, Grupo 1. No registra datos reales.</footer>
+</div>
+<button class="voz" id="voz" aria-label="Leer en voz alta el contenido de esta pantalla">🔊</button>
+
+<script>
+const ESPECIALIDADES=[["mg","Medicina general"],["od","Odontología"],["ob","Obstetricia"],["pe","Pediatría"],["ps","Psicología"]];
+const HORARIOS={
+  "Martes 1 de diciembre":[["08:00",0],["09:00",3],["10:00",1],["11:00",0]],
+  "Miércoles 2 de diciembre":[["08:00",2],["09:00",0],["10:00",4]],
+  "Jueves 3 de diciembre":[["08:00",5],["09:00",2]]
+};
+const st={esp:null,dia:null,hora:null,sms:true,tel:"987 654 321",citas:[]};
+const prefs=JSON.parse(localStorage.getItem("cf_prefs")||"{}");
+const qs=new URLSearchParams(location.search);
+if(qs.get("modo")==="wireframe") document.body.classList.add("wire");
+for(const k of ["grande","contraste","lectura"]) if(prefs[k]) document.body.classList.add(k);
+if(qs.get("cap")){const s=document.createElement("style");s.textContent=".app{max-width:"+qs.get("cap")+"px!important;margin:0!important}";document.head.appendChild(s)}
+for(const k of (qs.get("acc")||"").split(",").filter(Boolean)) document.body.classList.add(k);
+
+const V=document.getElementById("vista"), T=document.getElementById("titulo"), A=document.getElementById("atras");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function ir(r){location.hash=r}
+function barra(n){return `<p class="paso">Paso ${n} de 3</p><div class="barra" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="${n}" aria-label="Avance de la reserva"><span style="width:${n*33.4}%"></span></div>`}
+
+const P={
+ inicio(){T.textContent="CitaFácil";A.hidden=true;
+  return `<h2>Hola, ¿qué deseas hacer?</h2>
+  <p class="ayuda">Centro de Salud de primer nivel</p>
+  <button class="btn-pri grande-btn" onclick="ir('especialidad')">Reservar una cita</button>
+  <button class="btn-sec grande-btn" onclick="ir('miscitas')">Mis citas</button>
+  <fieldset class="acc"><legend>Opciones de accesibilidad</legend>
+   ${["grande:Letra grande","contraste:Alto contraste","lectura:Leer en voz alta"].map(x=>{const[k,l]=x.split(":");return `<label class="sw"><span>${l}</span><input type="checkbox" ${document.body.classList.contains(k)?"checked":""} onchange="pref('${k}',this.checked)"></label>`}).join("")}
+  </fieldset>`},
+ especialidad(){T.textContent="Reservar cita";A.hidden=false;
+  return `${barra(1)}<h2>¿Para qué especialidad es la cita?</h2><p class="ayuda">Elige una opción.</p>
+  ${ESPECIALIDADES.map(([k,n])=>`<button class="opcion" aria-pressed="${st.esp===n}" onclick="st.esp='${n}';ir('horario')">${n}</button>`).join("")}`},
+ horario(){if(!st.esp)return P.especialidad();T.textContent="Reservar cita";A.hidden=false;
+  let h=`${barra(2)}<h2>Elige el día y la hora</h2><p class="ayuda">${esc(st.esp)}. Solo se pueden elegir los horarios con cupo libre.</p>`;
+  for(const[d,hs] of Object.entries(HORARIOS)){h+=`<p class="dia">${d}</p>`;
+   for(const[hr,c] of hs){const sel=st.dia===d&&st.hora===hr;
+    h+= c>0?`<button class="opcion" aria-pressed="${sel}" onclick="st.dia='${d}';st.hora='${hr}';ir('confirmar')">${hr} a. m.<small>${c} ${c===1?"cupo libre":"cupos libres"}</small></button>`
+          :`<button class="opcion" disabled aria-disabled="true">${hr} a. m.<small>Sin cupo</small></button>`}}
+  return h},
+ confirmar(){if(!st.hora)return P.horario();T.textContent="Reservar cita";A.hidden=false;
+  return `${barra(3)}<h2>Revisa y confirma tu cita</h2>
+  <dl class="resumen"><dt>Paciente</dt><dd>Rosa Quispe (datos de ejemplo)</dd><dt>Especialidad</dt><dd>${esc(st.esp)}</dd><dt>Día y hora</dt><dd>${esc(st.dia)}, ${esc(st.hora)} a. m.</dd><dt>Lugar</dt><dd>Consultorio 2, primer piso</dd></dl>
+  <div class="chk"><input type="checkbox" id="sms" ${st.sms?"checked":""} onchange="st.sms=this.checked;document.getElementById('bloqueTel').hidden=!this.checked"><label for="sms">Quiero un recordatorio por SMS un día antes</label></div>
+  <div id="bloqueTel" ${st.sms?"":"hidden"}><label class="campo" for="tel">Número de celular para el SMS</label>
+   <input type="tel" id="tel" inputmode="numeric" autocomplete="tel" value="${esc(st.tel)}" aria-describedby="telErr">
+   <p class="error" id="telErr" role="alert"></p></div>
+  <button class="btn-pri" onclick="confirmar()">Confirmar cita</button>
+  <button class="btn-sec" onclick="ir('horario')">Cambiar día u hora</button>`},
+ listo(){const c=st.citas[st.citas.length-1];if(!c)return P.inicio();T.textContent="Cita confirmada";A.hidden=true;
+  return `<div class="exito"><div class="ico" aria-hidden="true">✔</div><h2>Tu cita quedó registrada</h2>
+  <p>Código de cita</p><p class="codigo">${c.codigo}</p></div>
+  <dl class="resumen" style="margin-top:12px"><dt>Especialidad</dt><dd>${esc(c.esp)}</dd><dt>Día y hora</dt><dd>${esc(c.dia)}, ${esc(c.hora)} a. m.</dd><dt>Lugar</dt><dd>Consultorio 2, primer piso</dd></dl>
+  ${c.sms?`<p class="aviso">Te enviaremos un SMS al ${esc(c.tel)} un día antes de tu cita.</p>`:""}
+  <p class="ayuda">Llega 15 minutos antes y muestra este código en admisión.</p>
+  <button class="btn-pri" onclick="ir('miscitas')">Ver mis citas</button>
+  <button class="btn-sec" onclick="ir('inicio')">Volver al inicio</button>`},
+ miscitas(){T.textContent="Mis citas";A.hidden=false;
+  if(!st.citas.length) return `<h2>Mis citas</h2><p>Todavía no tienes citas reservadas.</p><button class="btn-pri" onclick="ir('especialidad')">Reservar una cita</button>`;
+  return `<h2>Mis citas</h2>${st.citas.map((c,i)=>`<div class="cita"><strong>${esc(c.esp)}</strong><br>${esc(c.dia)}, ${esc(c.hora)} a. m.<br>Código: ${c.codigo}
+   <button class="btn-sec" onclick="cancelar(${i})">Cancelar esta cita</button></div>`).join("")}`}
+};
+function pref(k,v){document.body.classList.toggle(k,v);prefs[k]=v;localStorage.setItem("cf_prefs",JSON.stringify(prefs))}
+function confirmar(){
+  if(st.sms){const t=document.getElementById("tel"),e=document.getElementById("telErr"),d=t.value.replace(/\D/g,"");
+   if(!/^9\d{8}$/.test(d)){t.setAttribute("aria-invalid","true");e.textContent="El número debe tener 9 dígitos y empezar con 9. Ejemplo: 987 654 321.";t.focus();return}
+   st.tel=t.value}
+  st.citas.push({esp:st.esp,dia:st.dia,hora:st.hora,sms:st.sms,tel:st.tel,codigo:"CF-"+(2611+st.citas.length)+"-"+st.hora.replace(":","")});
+  for(const hs of Object.values(HORARIOS)) for(const h of hs) if(h[0]===st.hora && HORARIOS[st.dia]===hs) h[1]--;
+  ir("listo")}
+function cancelar(i){st.citas.splice(i,1);render();V.insertAdjacentHTML("afterbegin",'<p class="aviso" role="status">La cita fue cancelada y el cupo quedó libre para otra persona.</p>')}
+const ORDEN=["inicio","especialidad","horario","confirmar"];
+A.onclick=()=>{const r=location.hash.slice(1)||"inicio";const i=ORDEN.indexOf(r);ir(i>0?ORDEN[i-1]:"inicio")};
+document.getElementById("voz").onclick=()=>{if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(T.textContent+". "+V.innerText);u.lang="es-PE";u.rate=.9;speechSynthesis.speak(u)};
+function render(){const r=location.hash.slice(1)||"inicio";V.innerHTML=(P[r]||P.inicio)();V.focus({preventScroll:true});window.scrollTo(0,0)}
+// estado de demostración para capturas: ?demo=horario|confirmar|listo|error
+const demo=qs.get("demo");
+if(demo){st.esp="Medicina general";if(demo!=="horario"){st.dia="Martes 1 de diciembre";st.hora="09:00"}
+ if(demo==="listo"){st.citas.push({esp:st.esp,dia:st.dia,hora:st.hora,sms:true,tel:st.tel,codigo:"CF-2611-0900"})}
+ if(demo==="error"){st.tel="98765"}}
+window.addEventListener("hashchange",render);render();
+if(qs.get("audit")){const out=[];for(const r of ["inicio","especialidad","horario","confirmar","listo","miscitas"]){V.innerHTML=P[r]();for(const e of V.querySelectorAll("button,input,a")){const b=e.getBoundingClientRect();if(b.width&&b.height)out.push([r,e.tagName,(e.innerText||e.type||"").trim().slice(0,25),Math.round(b.width),Math.round(b.height)])}}const a=document.getElementById("atras");a.hidden=false;const b=a.getBoundingClientRect();out.push(["cabecera","BUTTON","atrás",Math.round(b.width),Math.round(b.height)]);document.body.innerHTML="<pre id=audit>"+JSON.stringify(out)+"</pre>"}
+if(demo==="error") setTimeout(confirmar,50);
+</script>
+</body>
+</html>
