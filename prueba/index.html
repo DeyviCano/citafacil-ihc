@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CitaFácil – Hoja de prueba de usuario</title>
+<style>
+:root{--pri:#00695C;--osc:#004D40;--txt:#1A1A1A;--sec:#4A4A4A;--borde:#B0BEC5;--foco:#FFB300;--fondo:#F4F7F7}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;font-size:1.05rem;line-height:1.5;color:var(--txt);background:var(--fondo)}
+.w{max-width:720px;margin:0 auto;padding:0 14px 40px}
+header{background:var(--osc);color:#fff;padding:18px 14px}
+header h1{margin:0 auto;max-width:720px;font-size:1.35rem}
+header p{margin:4px auto 0;max-width:720px;opacity:.9;font-size:.95rem}
+section{background:#fff;border:1px solid var(--borde);border-radius:12px;padding:14px 16px;margin:14px 0}
+h2{font-size:1.15rem;color:var(--osc);margin:0 0 8px}
+h3{font-size:1.02rem;margin:14px 0 6px}
+ol,ul{padding-left:22px;margin:6px 0}
+label{display:block;font-weight:bold;margin:10px 0 4px}
+input[type=text],select,textarea{width:100%;font:inherit;padding:10px;border:2px solid var(--borde);border-radius:8px;background:#fff}
+textarea{min-height:70px}
+.op{display:flex;flex-wrap:wrap;gap:8px}
+.op label{font-weight:normal;margin:0;display:flex;align-items:center;gap:6px;border:2px solid var(--borde);border-radius:8px;padding:8px 12px;min-height:44px;cursor:pointer}
+.op input{width:20px;height:20px}
+.tarea{border-left:6px solid var(--pri);padding-left:12px;margin:16px 0}
+.enun{background:#E0F2F1;border-radius:8px;padding:10px 12px;font-weight:bold}
+.crono{display:flex;align-items:center;gap:10px;margin:8px 0}
+.crono output{font-size:1.4rem;font-weight:bold;min-width:70px}
+button{font:inherit;cursor:pointer;border-radius:8px;min-height:44px;padding:8px 14px;border:2px solid var(--pri);background:#fff;color:var(--pri);font-weight:bold}
+button.pri{background:var(--pri);color:#fff}
+a.btn{display:block;text-align:center;background:var(--pri);color:#fff;text-decoration:none;padding:14px;border-radius:10px;font-weight:bold;margin:10px 0}
+:focus-visible{outline:4px solid var(--foco);outline-offset:2px}
+table.sus{width:100%;border-collapse:collapse;font-size:.95rem}
+table.sus td{border-bottom:1px solid #E0E0E0;padding:8px 4px;vertical-align:top}
+table.sus .n{white-space:nowrap}
+table.sus .n label{display:inline-flex;flex-direction:column;align-items:center;margin:0 2px;font-weight:normal;font-size:.8rem}
+table.sus input{width:22px;height:22px}
+.esc{font-size:.85rem;color:var(--sec)}
+.aviso{background:#FFF8E1;border-left:6px solid #F9A825;padding:8px 12px;border-radius:6px}
+pre{white-space:pre-wrap;background:#263238;color:#ECEFF1;padding:12px;border-radius:8px;font-size:.85rem}
+.ok{color:#1B5E20;font-weight:bold}
+</style>
+</head>
+<body>
+<header><h1>Hoja de prueba de usuario – CitaFácil</h1>
+<p>IHC UPN 2026-2, Grupo 1. Cada integrante prueba el prototipo con <b>1 persona</b> y envía el resultado al grupo.</p></header>
+<div class="w">
+
+<section>
+<h2>1. Antes de empezar (lee esto, son 2 minutos)</h2>
+<ol>
+<li>Busca a <b>1 persona que no conozca el proyecto</b>. De preferencia un <b>adulto mayor</b> o alguien a quien le cueste usar el celular (es nuestro usuario objetivo).</li>
+<li>Dile: <i>"Estamos probando una app para sacar citas en un centro de salud. No te estamos evaluando a ti, evaluamos la app. Si algo es difícil, es culpa de la app. Piensa en voz alta mientras la usas."</i> Pídele permiso y anota que aceptó.</li>
+<li>Abre el prototipo en <b>su celular o el tuyo</b> con el botón de abajo. Tú abre esta hoja en otro equipo o en otra pestaña.</li>
+<li>Lee cada tarea en voz alta, toca <b>Iniciar</b> y <b>no le ayudes</b>. Solo observa y anota dónde duda o se equivoca. Si se traba más de 1 minuto, puedes darle una pista y marcas "Con ayuda".</li>
+<li>Al final hazle las preguntas, toca <b>Generar resultado</b> y pégalo en el grupo de WhatsApp. <b>No pongas su nombre completo</b>, solo un alias (ej. "Señora R., 68 años").</li>
+</ol>
+<a class="btn" href="../prototipo/" target="_blank" rel="noopener">Abrir el prototipo CitaFácil</a>
+</section>
+
+<section>
+<h2>2. Datos de la prueba</h2>
+<label for="evaluador">Tu nombre (quién hizo la prueba)</label>
+<input type="text" id="evaluador" placeholder="Ej. Joan Espinoza">
+<label for="alias">Alias del participante (sin nombre completo)</label>
+<input type="text" id="alias" placeholder="Ej. Señor J.">
+<label>Edad</label>
+<div class="op" id="edad">
+ <label><input type="radio" name="edad" value="18-29">18 a 29</label>
+ <label><input type="radio" name="edad" value="30-44">30 a 44</label>
+ <label><input type="radio" name="edad" value="45-59">45 a 59</label>
+ <label><input type="radio" name="edad" value="60+">60 a más</label>
+</div>
+<label>¿Qué tanto usa el celular?</label>
+<div class="op">
+ <label><input type="radio" name="uso" value="Poco">Poco (solo llamadas o WhatsApp)</label>
+ <label><input type="radio" name="uso" value="Medio">Medio</label>
+ <label><input type="radio" name="uso" value="Mucho">Mucho</label>
+</div>
+<label>¿Tiene alguna dificultad? (opcional, marca las que apliquen)</label>
+<div class="op">
+ <label><input type="checkbox" name="dif" value="Visión">Visión</label>
+ <label><input type="checkbox" name="dif" value="Motriz o temblor">Motriz o temblor</label>
+ <label><input type="checkbox" name="dif" value="Audición">Audición</label>
+ <label><input type="checkbox" name="dif" value="Lectura">Lectura</label>
+ <label><input type="checkbox" name="dif" value="Ninguna">Ninguna</label>
+</div>
+<label>Dispositivo usado</label>
+<div class="op">
+ <label><input type="radio" name="disp" value="Celular Android">Celular Android</label>
+ <label><input type="radio" name="disp" value="iPhone">iPhone</label>
+ <label><input type="radio" name="disp" value="Computadora">Computadora</label>
+</div>
+<div class="op" style="margin-top:12px"><label><input type="checkbox" id="consent"> La persona aceptó participar</label></div>
+</section>
+
+<section>
+<h2>3. Tareas (léelas en voz alta, una por una)</h2>
+<div id="tareas"></div>
+</section>
+
+<section>
+<h2>4. Cuestionario de satisfacción (SUS)</h2>
+<p class="esc">Léele cada frase y que responda de 1 a 5. <b>1 = Totalmente en desacuerdo</b>, <b>5 = Totalmente de acuerdo</b>.</p>
+<table class="sus" id="sus"></table>
+</section>
+
+<section>
+<h2>5. Preguntas finales</h2>
+<label for="p1">¿Qué fue lo más fácil?</label><textarea id="p1"></textarea>
+<label for="p2">¿Qué fue lo más difícil o confuso?</label><textarea id="p2"></textarea>
+<label for="p3">¿Qué le cambiarías o agregarías?</label><textarea id="p3"></textarea>
+<label>¿Usaría CitaFácil para sacar sus citas?</label>
+<div class="op">
+ <label><input type="radio" name="usaria" value="Sí">Sí</label>
+ <label><input type="radio" name="usaria" value="Tal vez">Tal vez</label>
+ <label><input type="radio" name="usaria" value="No">No</label>
+</div>
+<label for="obs">Lo que tú observaste (dónde dudó, qué tocó mal, qué dijo en voz alta)</label>
+<textarea id="obs"></textarea>
+</section>
+
+<section>
+<h2>6. Enviar resultado</h2>
+<button class="pri" id="gen">Generar resultado</button>
+<p id="faltan" class="aviso" hidden></p>
+<div id="salida" hidden>
+ <pre id="texto"></pre>
+ <button id="copiar">Copiar</button>
+ <button id="wsp">Compartir por WhatsApp</button>
+ <span id="copiado" class="ok" hidden>Copiado. Pégalo en el grupo.</span>
+</div>
+</section>
+
+</div>
+<script>
+const TAREAS=[
+ ["T1","Reserva una cita de Medicina general para el martes a las 9:00 a. m. y pide que te recuerden por SMS."],
+ ["T2","Revisa tus citas y cancela la cita que acabas de reservar."],
+ ["T3","Haz que las letras de la aplicación se vean más grandes."]
+];
+const SUS=[
+ "Creo que me gustaría usar esta app con frecuencia.",
+ "La app me pareció más complicada de lo necesario.",
+ "La app fue fácil de usar.",
+ "Necesitaría ayuda de otra persona para poder usarla.",
+ "Las partes de la app están bien conectadas entre sí.",
+ "Hay cosas que no tienen sentido o no cuadran en la app.",
+ "Creo que la mayoría de personas aprendería a usarla rápido.",
+ "La app me pareció pesada o incómoda de usar.",
+ "Me sentí seguro usando la app.",
+ "Tuve que aprender muchas cosas antes de poder usarla."
+];
+const $=id=>document.getElementById(id);
+const tim={};
+$("tareas").innerHTML=TAREAS.map(([k,t])=>`
+<div class="tarea"><h3>${k}</h3><p class="enun">"${t}"</p>
+<div class="crono"><button data-t="${k}" class="ini">Iniciar</button><button data-t="${k}" class="fin">Terminó</button><output id="tt_${k}">0 s</output></div>
+<label>Resultado</label>
+<div class="op">
+ <label><input type="radio" name="r_${k}" value="Sin ayuda">Lo logró sin ayuda</label>
+ <label><input type="radio" name="r_${k}" value="Con ayuda">Lo logró con ayuda</label>
+ <label><input type="radio" name="r_${k}" value="No lo logró">No lo logró</label>
+</div>
+<label for="e_${k}">N.° de errores (toques equivocados, volver atrás)</label>
+<input type="text" id="e_${k}" inputmode="numeric" value="0">
+<label for="c_${k}">¿Qué pasó? (dónde dudó o se equivocó)</label>
+<textarea id="c_${k}"></textarea></div>`).join("");
+document.querySelectorAll(".ini").forEach(b=>b.onclick=()=>{const k=b.dataset.t;tim[k]={t0:Date.now(),s:0};clearInterval(tim[k].iv);tim[k].iv=setInterval(()=>{$("tt_"+k).value=Math.round((Date.now()-tim[k].t0)/1000)+" s"},500)});
+document.querySelectorAll(".fin").forEach(b=>b.onclick=()=>{const k=b.dataset.t;if(!tim[k])return;clearInterval(tim[k].iv);tim[k].s=Math.round((Date.now()-tim[k].t0)/1000);$("tt_"+k).value=tim[k].s+" s"});
+$("sus").innerHTML=SUS.map((q,i)=>`<tr><td>${i+1}. ${q}</td><td class="n">${[1,2,3,4,5].map(v=>`<label><input type="radio" name="s${i}" value="${v}" aria-label="${v}">${v}</label>`).join("")}</td></tr>`).join("");
+const rad=n=>(document.querySelector(`input[name="${n}"]:checked`)||{}).value||"";
+function generar(){
+ const falt=[];
+ if(!$("evaluador").value.trim())falt.push("tu nombre");
+ if(!$("consent").checked)falt.push("el permiso del participante");
+ TAREAS.forEach(([k])=>{if(!rad("r_"+k))falt.push("resultado de "+k)});
+ const s=SUS.map((_,i)=>+rad("s"+i)||0);
+ if(s.some(v=>!v))falt.push("todas las preguntas SUS");
+ if(falt.length){$("faltan").hidden=false;$("faltan").textContent="Falta completar: "+falt.join(", ")+".";return}
+ $("faltan").hidden=true;
+ const sus=s.reduce((a,v,i)=>a+(i%2===0?v-1:5-v),0)*2.5;
+ const dif=[...document.querySelectorAll('input[name="dif"]:checked')].map(x=>x.value).join(", ")||"No indicó";
+ const tareas=TAREAS.map(([k])=>({k,res:rad("r_"+k),seg:(tim[k]&&tim[k].s)||0,err:parseInt($("e_"+k).value)||0,com:$("c_"+k).value.trim()}));
+ let t=`🧪 *PRUEBA DE USUARIO – CitaFácil*\nEvaluador: ${$("evaluador").value.trim()}\nParticipante: ${$("alias").value.trim()||"Sin alias"} | Edad: ${rad("edad")||"-"} | Uso de celular: ${rad("uso")||"-"} | Dificultad: ${dif} | Dispositivo: ${rad("disp")||"-"}\n\n`;
+ tareas.forEach((x,i)=>{t+=`*${x.k}* ${TAREAS[i][1]}\n→ ${x.res} | ${x.seg} s | ${x.err} errores${x.com?"\n→ "+x.com:""}\n`});
+ t+=`\n*SUS:* ${sus} / 100 (respuestas: ${s.join(",")})\n`;
+ t+=`Más fácil: ${$("p1").value.trim()||"-"}\nMás difícil: ${$("p2").value.trim()||"-"}\nCambiaría: ${$("p3").value.trim()||"-"}\n¿La usaría?: ${rad("usaria")||"-"}\nObservación del evaluador: ${$("obs").value.trim()||"-"}\n`;
+ const data={ev:$("evaluador").value.trim(),al:$("alias").value.trim(),ed:rad("edad"),uso:rad("uso"),dif,disp:rad("disp"),t:tareas.map(x=>[x.k,x.res,x.seg,x.err]),sus:s,usaria:rad("usaria")};
+ t+=`\n#CFDATA ${JSON.stringify(data)}`;
+ $("texto").textContent=t;$("salida").hidden=false;$("salida").scrollIntoView({behavior:"smooth"});
+}
+$("gen").onclick=generar;
+$("copiar").onclick=async()=>{try{await navigator.clipboard.writeText($("texto").textContent)}catch(e){const r=document.createRange();r.selectNodeContents($("texto"));getSelection().removeAllRanges();getSelection().addRange(r);document.execCommand("copy")}$("copiado").hidden=false};
+$("wsp").onclick=()=>{window.open("https://wa.me/?text="+encodeURIComponent($("texto").textContent),"_blank")};
+</script>
+</body>
+</html>
